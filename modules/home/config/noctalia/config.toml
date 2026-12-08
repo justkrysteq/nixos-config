@@ -216,6 +216,9 @@ font_scale = 1.3699999999999999
 [widget.control-center]
 custom_image = "~/.config/noctalia/assets/nixicon.png"
 
+[widget.control-center.actions]
+right = "panel-open launcher"
+
 [widget.launcher]
 capsule = true
 enabled = false

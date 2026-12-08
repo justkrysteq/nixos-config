@@ -13,20 +13,21 @@
 		lla = "eza -la --total-size --group-directories-first";
 		llaa = "eza -laa --group-directories-first";
 		ls1 = "eza -1 --icons --group-directories-first";
-		rebuild = "nixos-rebuild switch --flake ${flake-dir}#${hostname} --sudo";
+		rebuild = "nixos-rebuild switch --flake ${flake-dir}#${hostname} --elevate=run0";
+		rebuild-boot = "nixos-rebuild boot --flake ${flake-dir}#${hostname} --elevate=run0";
 		lsgen = "nixos-rebuild list-generations";
 		n = "nvim";
 		s = "sudo ";
 		zn = "cd ${flake-dir}";
 		clean = "s nix-collect-garbage -d";
-		update = "zn; nix flake update; rebuild; cd -";
+		update = "zn; nix flake update; rebuild-boot; cd -";
 		nd = "nix develop -c ${lib.getExe config.users.users.${username}.shell}";
 		nb = "nix build";
 		gs = "git status";
 		x = "exit";
 		nix-shell = "nix-shell --command ${lib.getExe config.users.users.${username}.shell} ";
-		nsp = "nix-shell -p ";
-		nspu = "NIXPKGS_ALLOW_UNFREE=1 nsp ";
+		nsp = "nix-shell -p";
+		nspu = "NIXPKGS_ALLOW_UNFREE=1 nsp";
 		cat = "bat";
 	};
 }
