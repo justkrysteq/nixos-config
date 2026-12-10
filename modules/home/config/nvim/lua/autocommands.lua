@@ -22,7 +22,7 @@ autocmd("BufWinEnter", {
 		if vim.o.filetype == "help" then
 			vim.cmd.wincmd("L")
 		end
-	end
+	end,
 })
 
 -- [[ Filetype Autocommands ]]
@@ -48,13 +48,23 @@ autocmd("FileType", {
 })
 
 -- Avalonia LSP
-autocmd({ 'BufEnter', 'BufWinEnter' }, {
+autocmd({ "BufEnter", "BufWinEnter" }, {
 	pattern = { "*.axaml" },
 	callback = function()
-		vim.lsp.start {
+		vim.lsp.start({
 			name = "avalonia",
 			cmd = { "avalonia-ls" },
 			root_dir = vim.fn.getcwd(),
-		}
-	end
+		})
+	end,
+})
+
+-- Always set cwd to git repo root on buffer enter
+vim.api.nvim_create_autocmd("BufEnter", {
+	callback = function()
+		local git = vim.fs.find(".git", { path = vim.fn.expand("%:p:h"), upward = true })[1]
+		if git then
+			vim.fn.chdir(vim.fs.dirname(git))
+		end
+	end,
 })
