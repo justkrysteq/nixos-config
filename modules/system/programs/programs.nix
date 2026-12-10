@@ -39,6 +39,8 @@
 		sops
 		exiftool # show exif meta info in yazi opener
 		gitui
+		cloc # count lines of code
+		clock-rs # a simple clock in a terminal
 		# clipse # clipboard manager
 		# wirelesstools # required for iwconfig to return wifi signal quicker
 		# dragon-drop # drag and drop utility
@@ -51,10 +53,7 @@
 		hyprpaper hyprpicker # hyprpolkitagent # Hyprland utils
 		hyprshot swappy # Screenshots
 		# libnotify # for notify-send # Notifications
-		# swaynotificationcenter
 		elephant walker # App Launcher
-		# quickshell # Widgets
-		# libsForQt5.qt5ct qt6Packages.qt6ct
 	];
 
 	programs = {
