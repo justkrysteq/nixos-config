@@ -19,6 +19,7 @@
 		n = "nvim";
 		s = "sudo ";
 		zn = "cd ${flake-dir}";
+		zr = "cd \"$(git rev-parse --show-toplevel)\"";
 		clean = "s nix-collect-garbage -d";
 		update = "zn; nix flake update; rebuild-boot; cd -";
 		nd = "nix develop -c ${lib.getExe config.users.users.${username}.shell}";
