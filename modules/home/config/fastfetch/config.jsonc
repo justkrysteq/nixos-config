@@ -42,7 +42,8 @@
 			"type": "os",
 			"key": "{icon}",
 			"keyColor": "yellow",
-			"outputColor": "yellow"
+			"outputColor": "yellow",
+			"format": "{#1}{name}{#} {#yellow}{version}{#}"
 		},
 		{
 			"type": "kernel",
@@ -63,7 +64,8 @@
 			"type": "wm",
 			"key": "",
 			"keyColor": "blue",
-			"outputColor": "blue"
+			"outputColor": "blue",
+			"format": "{#1}{process-name}{#} {#blue}{version} ({protocol-name}){#}"
 		},
 		{
 			"type": "lm",
@@ -87,8 +89,10 @@
 		},
 		{
 			"type": "host",
-			"key": "󰌢 PC",
-			"keyColor": "green"
+			"key": "󰌢",
+			"keyColor": "green",
+			"outputColor": "green",
+			"format": "{#1}{name}{#}"
 		},
 		{
 			"type": "cpu",
