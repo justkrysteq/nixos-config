@@ -7,7 +7,28 @@
   stdenv,
   runCommand,
 }:
+let
+  avaloniaVS = fetchFromGitHub {
+    owner = "SuessLabs";
+    repo = "AvaloniaVS-Legacy";
+    rev = "66818dc6eb5100a82d4a1c4000b1db367862efe5";
+    hash = "sha256-kHZyrXC75rhT8u0goa5/vxnhFDRXnCi0uhzH8wInmgQ=";
+  };
 
+  xamlStyler = fetchFromGitHub {
+    owner = "SaverinOnRails";
+    repo = "XamlStyler";
+    rev = "b9435a072bb779db7b3561e015788733c82a55c5";
+    hash = "sha256-Vq5zp09Cto07jiJA8o7wqv19JWrV5TzWgTP+uG/kOz0=";
+  };
+
+  solutionParser = fetchFromGitHub {
+    owner = "AvaloniaUI";
+    repo = "SolutionParser";
+    rev = "f5b432be1e9587c4343a5784ac8ad6693614f9e7";
+    hash = "sha256-0Xda5fyeyqBSKjVg9R0gu8UorP3Piw96XU8dJVCyx4Q=";
+  };
+in
 buildDotnetModule {
   pname = "avalonia-ls";
   version = "0-unstable-2025-02-14";
@@ -17,7 +38,7 @@ buildDotnetModule {
     repo = "ls-for-avalonia";
     rev = "cc8aed50c84b0711472a51af906f63e5c037a529";
     hash = "sha256-rp/RUw593d1zOoSZ2yGe6iKL8CUbX2BfhMhciJ1HEAs=";
-    fetchSubmodules = true;
+    # fetchSubmodules = true;
   };
 
   projectFile = [
@@ -62,6 +83,18 @@ dotnet-runtime =
   ];
 
   postPatch = ''
+    rm -rf src/AvaloniaVS
+    mkdir -p src/AvaloniaVS
+    cp -a ${avaloniaVS}/. src/AvaloniaVS/
+
+    rm -rf src/XamlStyler
+    mkdir -p src/XamlStyler
+    cp -a ${xamlStyler}/. src/XamlStyler/
+
+    rm -rf src/SolutionParser
+    mkdir -p src/SolutionParser
+    cp -a ${solutionParser}/. src/SolutionParser/
+
     substituteInPlace src/XamlStyler/src/XamlStyler.Console/XamlStyler.Console.csproj \
       --replace-fail '</Project>' '  <PropertyGroup><TargetFrameworks></TargetFrameworks><TargetFramework>net9.0</TargetFramework></PropertyGroup>
     </Project>'

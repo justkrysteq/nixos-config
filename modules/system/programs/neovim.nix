@@ -42,7 +42,7 @@
 		jdt-language-server # Java
 		# kotlin-language-server # Kotlin
 		roslyn-ls # C#
-		avalonia-ls # Avalonia
+		# avalonia-ls # Avalonia
 		haskell-language-server # Haskell
 	];
 
