@@ -6,7 +6,8 @@
 
 	environment.systemPackages = with pkgs; [
 		# Apps
-		vesktop signal-desktop obsidian
+		vesktop fluxer-bin signal-desktop
+		obsidian
 		mpv # Media Player
 		qalculate-gtk # Calculator
 		zed-editor
