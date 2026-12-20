@@ -10,6 +10,18 @@ final: prev:
 			};
 		};
 
+		restore = prev.yaziPlugins.mkYaziPlugin {
+			pname = "restore.yazi";
+			version = "2026-11-25";
+
+			src = prev.fetchFromGitHub {
+				owner = "Frestein";
+				repo = "restore.yazi";
+				rev = "f056eb617f51407532560892aeee9900f5f255b7";
+				hash = "sha256-b8pSTjLbEucMXm+mrnbV+e4KnD3NShcObwPqGBTa1c4=";
+			};
+		};
+
 		compress = prev.yaziPlugins.mkYaziPlugin (finalAttrs: {
 			pname = "compress.yazi";
 			version = "0.7.0";

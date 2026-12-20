@@ -10,7 +10,6 @@
 		obsidian
 		mpv # Media Player
 		qalculate-gtk # Calculator
-		zed-editor
 		kitty
 		gimp
 		zathura # PDF Reader
@@ -55,6 +54,9 @@
 		hyprshot swappy # Screenshots
 		# libnotify # for notify-send # Notifications
 		elephant walker # App Launcher
+
+		# Zed
+		(zed-editor.fhsWithPackages(pkgs: with pkgs; [ roslyn-ls ]))
 	];
 
 	programs = {

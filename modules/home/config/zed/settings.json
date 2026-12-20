@@ -28,10 +28,10 @@
 		"file_icons": true,
 	},
 	"project_panel": {
+		"folder_indicator": "icon",
 		"dock": "left",
 		"hide_root": true,
 		"git_status": true,
-		"folder_icons": true,
 		"file_icons": true,
 		"entry_spacing": "comfortable",
 		"hide_gitignore": true,
